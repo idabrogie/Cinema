@@ -49,7 +49,8 @@ namespace Cinema
         {
             _ui.Print("Ange en mening med minst 3 ord.");
             string sentence = Utils.AskForString("mening", _ui);
-            _ui.Print(Utils.GetThirdWord(sentence));
+            string thirdWord = Utils.GetThirdWord(sentence);
+            _ui.Print(thirdWord != string.Empty ? thirdWord : "För få ord i meningen.");
         }
 
         private void RunRepeatTenTimes()

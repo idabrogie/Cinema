@@ -53,7 +53,7 @@ namespace Cinema
 
         public static string GetThirdWord(string sentence)
         {
-            var words = sentence.Split(' ');
+            var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             if (words.Length < 3)
             {
                 return string.Empty;
