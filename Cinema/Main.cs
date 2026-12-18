@@ -61,27 +61,18 @@ namespace Cinema
 
         private void CalculateCinemaGroupPrice()
         {
-            _ui.Print("not implementes yet");
+            uint number = Utils.AskForUInt("antal personer i sällskapet", _ui);
+            for (int i = 0; i < number; i++)
+            {
+
+            }
         }
 
         private void CheckRecuedFee()
         {
             uint age = Utils.AskForUInt("ålder", _ui);
-            if (age < 20 || age > 64)
-            {
-                if (age > 64)
-                {
-                    _ui.Print("Pensionärspris: 90 kr");
-                }
-                else
-                {
-                    _ui.Print($"Ungdomspris: 80 kr");
-                }
-            }
-            else
-            {
-                _ui.Print("Standardpris: 120 kr");
-            }
+
+            _ui.Print(CinemaUtils.PrintFee(age));
         }
 
         private void ShowMainMenu()
