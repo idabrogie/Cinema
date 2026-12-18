@@ -66,7 +66,7 @@ namespace Cinema
             throw new NotImplementedException();
         }
 
-        private static void ShowMainMenu()
+        private void ShowMainMenu()
         {
             Console.WriteLine("Cinema Menu");
             Console.WriteLine("Enter a number to choose between those options:");
