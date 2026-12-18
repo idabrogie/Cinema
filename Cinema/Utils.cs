@@ -1,7 +1,4 @@
 ﻿using Cinema.UI;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Cinema
 {
@@ -20,7 +17,6 @@ namespace Cinema
                     ui.Print($"You must enter a valid {prompt}");
                 else
                     success = true;
-
             }
             while (!success);
 
@@ -43,6 +39,16 @@ namespace Cinema
                 }
             }
             while (true);
+        }
+
+        public static string RepeatTenTimes(string input)
+        {
+            string returnString = string.Empty;
+            for (int i = 0; i < 10; i++)
+            {
+                returnString += $"{i+1}.{input} ";
+            }
+            return returnString.Trim();
         }
     }
 }

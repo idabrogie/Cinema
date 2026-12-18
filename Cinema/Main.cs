@@ -31,7 +31,7 @@ namespace Cinema
                         CalculateCinemaGroupPrice();
                         break;
                     case "3":
-                        RepeatTenTimes();
+                        RunRepeatTenTimes();
                         break;
                     case "4":
                         GetThirdWord();
@@ -51,10 +51,12 @@ namespace Cinema
             _ui.Print("not implementes yet");
         }
 
-        private void RepeatTenTimes()
+        private void RunRepeatTenTimes()
         {
-            _ui.Print("not implementes yet");
+            string input = Utils.AskForString("text", _ui);
+            _ui.Print(Utils.RepeatTenTimes(input));
         }
+
 
         private void CalculateCinemaGroupPrice()
         {
