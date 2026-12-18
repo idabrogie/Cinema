@@ -66,7 +66,7 @@ namespace Cinema
 
         private void CheckRecuedFee()
         {
-            uint age = Util.AskForUInt("Ålder", _ui);
+            uint age = Utils.AskForUInt("ålder", _ui);
             if (age < 20 || age > 64)
             {
                 if (age > 64)

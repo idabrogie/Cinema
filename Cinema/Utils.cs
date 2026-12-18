@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Cinema
 {
-    public static class Util
+    public static class Utils
     {
         public static string AskForString(string prompt, ConsoleUI ui)
         {
