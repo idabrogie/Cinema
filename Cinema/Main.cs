@@ -34,7 +34,7 @@ namespace Cinema
                         RunRepeatTenTimes();
                         break;
                     case "4":
-                        GetThirdWord();
+                        RunGetThirdWord();
                         break;
                     default:
                         _ui.Print("Invalid option. Please try again.");
@@ -45,10 +45,11 @@ namespace Cinema
         }
 
 
-        private void GetThirdWord()
+        private void RunGetThirdWord()
         {
-
-            _ui.Print("not implementes yet");
+            _ui.Print("Ange en mening med minst 3 ord.");
+            string sentence = Utils.AskForString("mening", _ui);
+            _ui.Print(Utils.GetThirdWord(sentence));
         }
 
         private void RunRepeatTenTimes()

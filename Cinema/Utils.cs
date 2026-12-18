@@ -50,5 +50,16 @@ namespace Cinema
             }
             return returnString.Trim();
         }
+
+        public static string GetThirdWord(string sentence)
+        {
+            var words = sentence.Split(' ');
+            if (words.Length < 3)
+            {
+                return string.Empty;
+            }
+            return words[2];
+       
+        }
     }
 }
