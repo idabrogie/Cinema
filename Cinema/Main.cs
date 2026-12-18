@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Cinema.UI;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,9 +7,10 @@ namespace Cinema
 {
     internal class Main
     {
-        public Main()
+        private ConsoleUI _ui;
+        public Main(ConsoleUI ui)
         {
-
+            _ui = ui;
 
         }
 
@@ -18,7 +20,7 @@ namespace Cinema
             {
                 ShowMainMenu();
 
-                string input = Console.ReadLine() ?? string.Empty;
+                string input = _ui.ReadInput();
 
                 switch (input)
                 {
@@ -48,6 +50,7 @@ namespace Cinema
 
         private void GetThirdWord()
         {
+
             throw new NotImplementedException();
         }
 
