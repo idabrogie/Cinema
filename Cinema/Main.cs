@@ -81,15 +81,13 @@ namespace Cinema
 
         private void ShowMainMenu()
         {
-            _ui.Print("Cinema Menu");
-            _ui.Print("Enter a number to choose between those options:");
-            _ui.Print("1. Check Reduced Fee");
-            _ui.Print("2. Calculate Cinema Group Price");
-            _ui.Print("3. Repeat Ten Times");
-            _ui.Print("4. Get Third Word");
-            _ui.Print("Enter 0 to quit");
-
-            _ui.Print("Select an option: ");
+            _ui.Print("Biomenu");
+            _ui.Print("Skriv ett nummer för att göra ditt val:");
+            _ui.Print("1. Beräkna biljettpris");
+            _ui.Print("2. Beräkna biljettpris för ett sällskap");
+            _ui.Print("3. Repetera tio gånger");
+            _ui.Print("4. Hitta tredje ordet i en mening");
+            _ui.Print("0. Avsluta programmet");
         }
     }
 }
