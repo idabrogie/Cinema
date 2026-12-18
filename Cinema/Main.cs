@@ -1,6 +1,7 @@
 ﻿using Cinema.UI;
 using System;
 using System.Collections.Generic;
+using System.Formats.Asn1;
 using System.Text;
 
 namespace Cinema
@@ -62,10 +63,13 @@ namespace Cinema
         private void CalculateCinemaGroupPrice()
         {
             uint number = Utils.AskForUInt("antal personer i sällskapet", _ui);
+            uint totalFee = 0;
             for (int i = 0; i < number; i++)
             {
-
+                uint age = Utils.AskForUInt("ålder", _ui);
+                totalFee += CinemaUtils.CalculateFee(age);
             }
+            _ui.Print($"Antal personer i sällskapet: {number}\nTotalt pris för sällskapet blir: {totalFee} kr");
         }
 
         private void CheckRecuedFee()

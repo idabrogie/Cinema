@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Formats.Asn1;
 using System.Text;
 
 namespace Cinema
@@ -8,22 +9,23 @@ namespace Cinema
     {
         public static uint CalculateFee(uint age)
         {
-            //if (age < 20 || age > 64)
-            //{
-            //    if (age > 64)
-            //    {
-            //        return "Pensionärspris: 90 kr";
-            //    }
-            //    else
-            //    {
-            //        _ui.Print($"Ungdomspris: 80 kr");
-            //    }
-            //}
-            //else
-            //{
-            //    _ui.Print("Standardpris: 120 kr");
-            //}
-            return 80;
+            uint fee = 0;
+            if (age < 20 || age > 64)
+            {
+                if (age > 64)
+                {
+                    fee = 90;
+                }
+                else
+                {
+                    fee = 80;
+                }
+            }
+            else
+            {
+                fee = 120;
+            }
+            return fee;
         }
 
         public static string PrintFee(uint age)
