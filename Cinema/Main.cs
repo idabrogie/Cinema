@@ -51,22 +51,37 @@ namespace Cinema
         private void GetThirdWord()
         {
 
-            throw new NotImplementedException();
+            _ui.Print("not implementes yet");
         }
 
         private void RepeatTenTimes()
         {
-            throw new NotImplementedException();
+            _ui.Print("not implementes yet");
         }
 
         private void CalculateCinemaGroupPrice()
         {
-            throw new NotImplementedException();
+            _ui.Print("not implementes yet");
         }
 
         private void CheckRecuedFee()
         {
-            throw new NotImplementedException();
+            uint age = Util.AskForUInt("Ålder", _ui);
+            if (age < 20 || age > 64)
+            {
+                if (age > 64)
+                {
+                    _ui.Print("Pensionärspris: 90 kr");
+                }
+                else
+                {
+                    _ui.Print($"Ungdomspris: 80 kr");
+                }
+            }
+            else
+            {
+                _ui.Print("Standardpris: 120 kr");
+            }
         }
 
         private void ShowMainMenu()
