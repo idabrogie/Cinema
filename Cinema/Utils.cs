@@ -51,14 +51,14 @@ namespace Cinema
             return returnString.Trim();
         }
 
-        public static string GetThirdWord(string sentence)
+        public static string GetWordInSentence(string sentence, int wordNumber)
         {
             var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            if (words.Length < 3)
+            if (words.Length < wordNumber)
             {
                 return string.Empty;
             }
-            return words[2];
+            return words[wordNumber-1];
        
         }
     }

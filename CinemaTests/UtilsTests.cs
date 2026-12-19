@@ -7,40 +7,38 @@ namespace CinemaTests
 {
     public class UtilsTests
     {
-        [Fact]
+        [Fact(DisplayName = "Should return third word")]
         public void GetWordInSentence_SholudReturnThirdWord()
         {
             string sentence = "Jag har en dröm";
-            string actual = Utils.GetThirdWord(sentence);
+            string actual = Utils.GetWordInSentence(sentence, 3);
             string expected = "en";
             Assert.Equal(expected, actual);
         }
 
-        [Fact]
+        [Fact(DisplayName ="Sholud return third word with multiple whitespaces")]
         public void GetWordInSentence_SholudReturnThirdWordWithMultipleWhitepsaces()
         {
             string sentence = "Jag     har en    dröm";
-            string actual = Utils.GetThirdWord(sentence);
+            string actual = Utils.GetWordInSentence(sentence, 3);
             string expected = "en";
             Assert.Equal(expected, actual);
         }
 
-
-        [Fact]
+        [Fact(DisplayName = "Should return empty string if the sentence has too few words")]
         public void GetWordInSentence_SholudReturnEmptyStringForTooFewWords()
         {
             string sentence = "Jag drömmer";
-            string actual = Utils.GetThirdWord(sentence);
+            string actual = Utils.GetWordInSentence(sentence, 4);
             string expected = string.Empty;
             Assert.Equal(expected, actual);
         }
 
-
-        [Fact]
+        [Fact(DisplayName = "Should return second word in sentence")]
         public void GetWordInSentence_SholudReturnSecondWord()
         {
             string sentence = "Jag har en dröm";
-            string actual = Utils.GetThirdWord(sentence);
+            string actual = Utils.GetWordInSentence(sentence,2);
             string expected = "har";
             Assert.Equal(expected, actual);
         }
