@@ -25,7 +25,7 @@ namespace Cinema
                         Environment.Exit(0);
                         break;
                     case "1":
-                        CheckRecuedFee();
+                        PrintFee();
                         break;
                     case "2":
                         CalculateCinemaGroupPrice();
@@ -72,10 +72,9 @@ namespace Cinema
             _ui.Print($"Antal personer i sällskapet: {number}\nTotalt pris för sällskapet blir: {totalFee} kr");
         }
 
-        private void CheckRecuedFee()
+        private void PrintFee()
         {
             uint age = Utils.AskForUInt("ålder", _ui);
-
             _ui.Print(CinemaUtils.PrintFee(age));
         }
 
