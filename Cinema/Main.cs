@@ -1,4 +1,5 @@
-﻿using Cinema.UI;
+﻿using Cinema.Helpers;
+using Cinema.UI;
 
 namespace Cinema
 {
@@ -8,7 +9,6 @@ namespace Cinema
         public Main(ConsoleUI ui)
         {
             _ui = ui;
-
         }
 
         public void Run()
@@ -16,24 +16,22 @@ namespace Cinema
             do
             {
                 ShowMainMenu();
-
                 string input = _ui.ReadInput();
-
                 switch (input)
                 {
-                    case "0":
+                    case MenuHelpers.Quit:
                         Environment.Exit(0);
                         break;
-                    case "1":
+                    case MenuHelpers.CalculatePrice:
                         PrintFee();
                         break;
-                    case "2":
+                    case MenuHelpers.CalculatePriceForGroup:
                         CalculateCinemaGroupPrice();
                         break;
-                    case "3":
+                    case MenuHelpers.RepeatTenTimes:
                         RunRepeatTenTimes();
                         break;
-                    case "4":
+                    case MenuHelpers.FindThirdWord:
                         RunGetThirdWord();
                         break;
                     default:
@@ -82,11 +80,11 @@ namespace Cinema
         {
             _ui.Print("Biomenu");
             _ui.Print("Skriv ett nummer för att göra ditt val:");
-            _ui.Print("1. Beräkna biljettpris");
-            _ui.Print("2. Beräkna biljettpris för ett sällskap");
-            _ui.Print("3. Repetera tio gånger");
-            _ui.Print("4. Hitta tredje ordet i en mening");
-            _ui.Print("0. Avsluta programmet");
+            _ui.Print($"{MenuHelpers.CalculatePrice}. Beräkna biljettpris");
+            _ui.Print($"{MenuHelpers.CalculatePriceForGroup}. Beräkna biljettpris för ett sällskap");
+            _ui.Print($"{MenuHelpers.RepeatTenTimes}. Repetera tio gånger");
+            _ui.Print($"{MenuHelpers.FindThirdWord}. Hitta tredje ordet i en mening");
+            _ui.Print($"{MenuHelpers.Quit}. Avsluta programmet");
         }
     }
 }
