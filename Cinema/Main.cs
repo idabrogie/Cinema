@@ -35,7 +35,7 @@ namespace Cinema
                         RunGetThirdWord();
                         break;
                     default:
-                        _ui.Print("Invalid option. Please try again.");
+                        _ui.Print("Ogiltig input, prova igen.");
                         break;
                 }
             }
