@@ -10,11 +10,11 @@ namespace Cinema
             bool success = false;
             do
             {
-                ui.Print($"{prompt}: ");
+                ui.Print($"Ange {prompt}: ");
                 answer = ui.ReadInput();
 
                 if (string.IsNullOrWhiteSpace(answer))
-                    ui.Print($"You must enter a valid {prompt}");
+                    ui.Print($"Du behöver ange ett giltigt värde för {prompt}");
                 else
                     success = true;
             }
@@ -35,7 +35,7 @@ namespace Cinema
                 }
                 else
                 {
-                    ui.Print($"Not a valid {prompt}");
+                    ui.Print($"Ogiltigt värde för {prompt}");
                 }
             }
             while (true);
