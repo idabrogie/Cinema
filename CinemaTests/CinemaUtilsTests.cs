@@ -10,7 +10,7 @@ namespace CinemaTests
             uint seniorAge = 75;
             uint actual = CinemaUtils.CalculateFee(seniorAge);
             uint expected = 90;
-            Assert.Equal(actual, expected);
+            Assert.Equal(expected, actual);
         }
 
         [Fact]
@@ -28,7 +28,7 @@ namespace CinemaTests
             uint standardAge = 45;
             uint actual = CinemaUtils.CalculateFee(standardAge);
             uint expected = 120;
-            Assert.Equal(actual, expected);
+            Assert.Equal(expected, actual);
         }
 
         [Fact]
@@ -37,7 +37,7 @@ namespace CinemaTests
             uint seniorAge = 75;
             string actual = CinemaUtils.PrintFee(seniorAge);
             string expected = "Pensionärspris: 90 kr";
-            Assert.Equal(actual, expected);
+            Assert.Equal(expected,actual);
         }
 
         [Fact]
@@ -46,7 +46,7 @@ namespace CinemaTests
             uint youthAge = 18;
             string actual = CinemaUtils.PrintFee(youthAge);
             string expected = "Ungdomspris: 80 kr";
-            Assert.Equal(actual, expected);
+            Assert.Equal(expected, actual);
         }
 
         [Fact]
@@ -55,7 +55,7 @@ namespace CinemaTests
             uint standardAge = 45;
             string actual = CinemaUtils.PrintFee(standardAge);
             string expected = "Standardpris: 120 kr";
-            Assert.Equal(actual, expected);
+            Assert.Equal(expected,actual);
         }
     }
 }
