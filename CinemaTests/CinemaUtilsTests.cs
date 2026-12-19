@@ -4,38 +4,41 @@ namespace CinemaTests
 {
     public class CinemaUtilsTests
     {
+        public const uint YouthAge = 18;
+        public const uint YouthPrice = 80;
+        public const uint SeniorAge = 75;
+        public const uint SeniorPrice = 90;
+        public const uint StandardAge = 45;
+        public const uint StandardPrice = 120;
+
         [Fact]
         public void CalculateFee_SholudReturnSeniorPriceForSeniors()
         {
-            uint seniorAge = 75;
-            uint actual = CinemaUtils.CalculateFee(seniorAge);
-            uint expected = 90;
+            uint actual = CinemaUtils.CalculateFee(SeniorAge);
+            uint expected = SeniorPrice;
             Assert.Equal(expected, actual);
         }
 
         [Fact]
         public void CalculateFee_SholudReturnYouthPriceForYouth()
         {
-            uint youthAge = 15;
-            uint actual = CinemaUtils.CalculateFee(youthAge);
-            uint expected = 80;
-            Assert.Equal(actual, expected);
+            uint actual = CinemaUtils.CalculateFee(YouthAge);
+            uint expected = YouthPrice;
+            Assert.Equal(expected, actual);
         }
 
         [Fact]
         public void CalculateFee_SholudReturnStandardPriceForAdults()
         {
-            uint standardAge = 45;
-            uint actual = CinemaUtils.CalculateFee(standardAge);
-            uint expected = 120;
+            uint actual = CinemaUtils.CalculateFee(StandardAge);
+            uint expected = StandardPrice;
             Assert.Equal(expected, actual);
         }
 
         [Fact]
         public void PrintFee_SholudRetrunSeniorPriceString()
         {
-            uint seniorAge = 75;
-            string actual = CinemaUtils.PrintFee(seniorAge);
+            string actual = CinemaUtils.PrintFee(SeniorAge);
             string expected = "Pensionärspris: 90 kr";
             Assert.Equal(expected,actual);
         }
@@ -43,8 +46,7 @@ namespace CinemaTests
         [Fact]
         public void PrintFee_SholudReturnYouthPriceString()
         {
-            uint youthAge = 18;
-            string actual = CinemaUtils.PrintFee(youthAge);
+            string actual = CinemaUtils.PrintFee(YouthAge);
             string expected = "Ungdomspris: 80 kr";
             Assert.Equal(expected, actual);
         }
@@ -52,8 +54,11 @@ namespace CinemaTests
         [Fact]
         public void PrintFee_SholudReturnStandardPriceString()
         {
-            uint standardAge = 45;
+            // Arrange
+            uint standardAge = StandardAge;
+            // Act
             string actual = CinemaUtils.PrintFee(standardAge);
+            // Assert
             string expected = "Standardpris: 120 kr";
             Assert.Equal(expected,actual);
         }
