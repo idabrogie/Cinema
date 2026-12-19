@@ -14,7 +14,7 @@ namespace CinemaTests
         [Fact]
         public void CalculateFee_SholudReturnSeniorPriceForSeniors()
         {
-            uint actual = CinemaUtils.CalculateFee(SeniorAge);
+            uint actual = CinemaUtils.CalculatePrice(SeniorAge);
             uint expected = SeniorPrice;
             Assert.Equal(expected, actual);
         }
@@ -22,7 +22,7 @@ namespace CinemaTests
         [Fact]
         public void CalculateFee_SholudReturnYouthPriceForYouth()
         {
-            uint actual = CinemaUtils.CalculateFee(YouthAge);
+            uint actual = CinemaUtils.CalculatePrice(YouthAge);
             uint expected = YouthPrice;
             Assert.Equal(expected, actual);
         }
@@ -30,7 +30,7 @@ namespace CinemaTests
         [Fact]
         public void CalculateFee_SholudReturnStandardPriceForAdults()
         {
-            uint actual = CinemaUtils.CalculateFee(StandardAge);
+            uint actual = CinemaUtils.CalculatePrice(StandardAge);
             uint expected = StandardPrice;
             Assert.Equal(expected, actual);
         }
@@ -38,7 +38,7 @@ namespace CinemaTests
         [Fact]
         public void PrintFee_SholudRetrunSeniorPriceString()
         {
-            string actual = CinemaUtils.PrintFee(SeniorAge);
+            string actual = CinemaUtils.PrintPriceInformation(SeniorAge);
             string expected = "Pensionärspris: 90 kr";
             Assert.Equal(expected,actual);
         }
@@ -46,7 +46,7 @@ namespace CinemaTests
         [Fact]
         public void PrintFee_SholudReturnYouthPriceString()
         {
-            string actual = CinemaUtils.PrintFee(YouthAge);
+            string actual = CinemaUtils.PrintPriceInformation(YouthAge);
             string expected = "Ungdomspris: 80 kr";
             Assert.Equal(expected, actual);
         }
@@ -57,7 +57,7 @@ namespace CinemaTests
             // Arrange
             uint standardAge = StandardAge;
             // Act
-            string actual = CinemaUtils.PrintFee(standardAge);
+            string actual = CinemaUtils.PrintPriceInformation(standardAge);
             // Assert
             string expected = "Standardpris: 120 kr";
             Assert.Equal(expected,actual);

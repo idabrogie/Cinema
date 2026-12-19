@@ -23,7 +23,7 @@ namespace Cinema
                         Environment.Exit(0);
                         break;
                     case MenuHelpers.CalculatePrice:
-                        PrintFee();
+                        PrintPriceInformation();
                         break;
                     case MenuHelpers.CalculatePriceForGroup:
                         CalculateCinemaGroupPrice();
@@ -65,15 +65,15 @@ namespace Cinema
             for (int i = 0; i < number; i++)
             {
                 uint age = Utils.AskForUInt("ålder", _ui);
-                totalFee += CinemaUtils.CalculateFee(age);
+                totalFee += CinemaUtils.CalculatePrice(age);
             }
             _ui.Print($"Antal personer i sällskapet: {number}\nTotalt pris för sällskapet blir: {totalFee} kr");
         }
 
-        private void PrintFee()
+        private void PrintPriceInformation()
         {
             uint age = Utils.AskForUInt("ålder", _ui);
-            _ui.Print(CinemaUtils.PrintFee(age));
+            _ui.Print(CinemaUtils.PrintPriceInformation(age));
         }
 
         private void ShowMainMenu()

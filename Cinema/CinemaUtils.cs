@@ -7,13 +7,13 @@ namespace Cinema
 {
     public static class CinemaUtils
     {
-        public static uint CalculateFee(uint age)
+        public static uint CalculatePrice(uint age)
         {
             CinemaPriceCathegory category = new CinemaPriceCathegory(age);
             return category.Price;
         }
 
-        public static string PrintFee(uint age)
+        public static string PrintPriceInformation(uint age)
         {
             CinemaPriceCathegory category = new CinemaPriceCathegory(age);
             return category.ToString();
