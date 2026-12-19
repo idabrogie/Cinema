@@ -34,5 +34,15 @@ namespace CinemaTests
             string expected = string.Empty;
             Assert.Equal(expected, actual);
         }
+
+
+        [Fact]
+        public void GetWordInSentence_SholudReturnSecondWord()
+        {
+            string sentence = "Jag har en dröm";
+            string actual = Utils.GetThirdWord(sentence);
+            string expected = "har";
+            Assert.Equal(expected, actual);
+        }
     }
 }
