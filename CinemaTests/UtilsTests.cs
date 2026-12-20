@@ -42,5 +42,24 @@ namespace CinemaTests
             string expected = "har";
             Assert.Equal(expected, actual);
         }
+
+        [Fact]
+        public void RepeatTenTimes_ShouldReturnTextTenTimes()
+        {
+            string text = "Dröm";
+            string actual = Utils.RepeatTenTimes(text);
+            string expected = "1.Dröm 2.Dröm 3.Dröm 4.Dröm 5.Dröm 6.Dröm 7.Dröm 8.Dröm 9.Dröm 10.Dröm";
+            Assert.Equal(expected,actual);
+        }
+
+        [Fact]
+        public void RepeatTenTimes_ShouldReturnEmptyStringIfTextIsNullOrEmpty()
+        {
+            string text = "";
+            string actual = Utils.RepeatTenTimes(text);
+            string expected = string.Empty;
+            Assert.Equal(expected, actual);
+        }
+
     }
 }
