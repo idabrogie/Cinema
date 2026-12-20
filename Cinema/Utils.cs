@@ -43,6 +43,10 @@ namespace Cinema
 
         public static string RepeatTenTimes(string input)
         {
+            if (string.IsNullOrEmpty(input.Trim()))
+            {
+                return string.Empty;
+            }
             string returnString = string.Empty;
             for (int i = 0; i < 10; i++)
             {
