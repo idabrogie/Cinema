@@ -11,55 +11,25 @@ namespace CinemaTests
         public const uint StandardAge = 45;
         public const uint StandardPrice = 120;
 
-        [Fact]
-        public void CalculateFee_SholudReturnSeniorPriceForSeniors()
+        [Theory(DisplayName ="Should return correct price for age")]
+        [InlineData(SeniorAge,SeniorPrice)]
+        [InlineData(YouthAge, YouthPrice)]
+        [InlineData(StandardAge, StandardPrice)]
+        public void CalculatePrice_SholudReturnCorrectPriceForAge(uint age, uint price)
         {
-            uint actual = CinemaUtils.CalculatePrice(SeniorAge);
-            uint expected = SeniorPrice;
+            uint actual = CinemaUtils.CalculatePrice(age);
+            uint expected = price;
             Assert.Equal(expected, actual);
         }
 
-        [Fact]
-        public void CalculateFee_SholudReturnYouthPriceForYouth()
+        [Theory(DisplayName = "Should return correct priceinfo for age")]
+        [InlineData(SeniorAge, "Pensionärspris: 90 kr")]
+        [InlineData(YouthAge, "Ungdomspris: 80 kr")]
+        [InlineData(StandardAge, "Standardpris: 120 kr")]
+        public void PrintPriceInforamtion_SholudRetrunCorrectPriceString(uint age, string priceInformation)
         {
-            uint actual = CinemaUtils.CalculatePrice(YouthAge);
-            uint expected = YouthPrice;
-            Assert.Equal(expected, actual);
-        }
-
-        [Fact]
-        public void CalculateFee_SholudReturnStandardPriceForAdults()
-        {
-            uint actual = CinemaUtils.CalculatePrice(StandardAge);
-            uint expected = StandardPrice;
-            Assert.Equal(expected, actual);
-        }
-
-        [Fact]
-        public void PrintFee_SholudRetrunSeniorPriceString()
-        {
-            string actual = CinemaUtils.PrintPriceInformation(SeniorAge);
-            string expected = "Pensionärspris: 90 kr";
-            Assert.Equal(expected,actual);
-        }
-
-        [Fact]
-        public void PrintFee_SholudReturnYouthPriceString()
-        {
-            string actual = CinemaUtils.PrintPriceInformation(YouthAge);
-            string expected = "Ungdomspris: 80 kr";
-            Assert.Equal(expected, actual);
-        }
-
-        [Fact]
-        public void PrintFee_SholudReturnStandardPriceString()
-        {
-            // Arrange
-            uint standardAge = StandardAge;
-            // Act
-            string actual = CinemaUtils.PrintPriceInformation(standardAge);
-            // Assert
-            string expected = "Standardpris: 120 kr";
+            string actual = CinemaUtils.PrintPriceInformation(age);
+            string expected = priceInformation;
             Assert.Equal(expected,actual);
         }
     }
