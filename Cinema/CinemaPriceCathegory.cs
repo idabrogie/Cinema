@@ -14,10 +14,20 @@ namespace Cinema
             Age = age;
             if (age < 20 || age > 64)
             {
-                if (age > 64)
+                if (age > 100)
+                {
+                    Price = 0;
+                    Description = "Äldre pensionärspris";
+                }
+                else if (age > 64 )
                 {
                     Price = 90;
                     Description = "Pensionärspris";
+                }
+                else if (age < 5)
+                {
+                    Price = 0;
+                    Description = "Barnpris";
                 }
                 else
                 {
